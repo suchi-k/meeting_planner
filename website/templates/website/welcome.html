@@ -1,0 +1,27 @@
+{% extends 'base.html'%}
+{% load static %}
+{% block title %}welcome{% endblock %}
+
+{% block content %}
+<h1>welcome to the meeting planner!</h1>
+<p>
+  This is the demo application for the course
+  <em>Django: Getting Started</em>
+  on <a href="http://www.pluralslight.com/">pluralslight</a>.
+</p>
+<img src="{% static 'website/calendar.png' %}" alt="Image not found" width="100px">
+<h2>List of Meetings</h2>
+<ul>
+  <!-- <ol type="1"> -->
+  {% for meeting in meetings %}
+    <li>
+      <a href ='{% url 'detail' meeting.id %}'>
+        {{ meeting.title }}
+      </a>
+    </li>
+  {% endfor %}
+  <!-- </ol> -->
+</ul>
+<a href="{% url 'new' %}">Add New Meeting</a>
+<a href ="{% url 'rooms' %}">Rooms list</a>
+{% endblock %}
